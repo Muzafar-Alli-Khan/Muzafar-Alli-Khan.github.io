@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muzafar Alli Khan — Java Backend Developer | Spring Boot &amp; Microservices</title>
+  <meta name="description" content="Portfolio of Muzafar Alli Khan — Java Backend Developer specializing in Spring Boot 3, Microservices, FinTech trading APIs, payment integrations, Kafka, Redis, and AWS. Immediate joiner in Bengaluru." />
+  <meta name="theme-color" content="#0b1017" />
+
+  <!-- Open Graph for LinkedIn / HR link previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muzafar Alli Khan — Java Backend Developer" />
+  <meta property="og:description" content="Spring Boot 3 &amp; Microservices · Live FinTech Trading &amp; Payment APIs · NISM Certified · STAR Performer · Immediate Joiner (Bengaluru)" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1017'/%3E%3Cpath d='M16 44V20l10 14 10-14v24' stroke='%2310b981' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='40' r='5' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Muzafar Alli Khan home">
+        <span class="brand-mark" aria-hidden="true">M<span>.</span></span>
+        <span class="brand-text">Muzafar</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#architecture">Architecture</a>
+        <a href="#work">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="motionToggle" type="button" aria-label="Pause background animations" title="Pause animations">
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="btn btn-primary btn-sm" type="button" data-open-resume>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Resume</span>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#architecture">Architecture</a>
+      <a href="#work">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="btn btn-primary" type="button" data-open-resume>Preview &amp; Download Resume</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="status-pill hero-anim" style="--d:0">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Immediate Joiner (0–15 Days)</span>
+          <span class="status-sep" aria-hidden="true">·</span>
+          <span>Bengaluru, India</span>
+        </div>
+
+        <h1 class="hero-title hero-anim" style="--d:1">
+          Muzafar Alli Khan
+        </h1>
+
+        <p class="hero-role hero-anim" style="--d:2" aria-live="polite">
+          <span class="role-prefix">&gt;_</span>
+          <span id="roleRotator">Java Backend Developer</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero-summary hero-anim" style="--d:3">
+          Building reliable <strong>Spring Boot 3 microservices</strong> and production <strong>FinTech REST APIs</strong> for live trading, order routing, and payment systems — backed by <strong>Java 17</strong>, <strong>Apache Kafka</strong>, <strong>Redis</strong>, <strong>MySQL/Oracle</strong>, and <strong>AWS</strong>.
+        </p>
+
+        <div class="hero-ctas hero-anim" style="--d:4">
+          <button class="btn btn-primary btn-lg" type="button" data-open-resume>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>View Resume</span>
+          </button>
+          <a class="btn btn-secondary btn-lg" href="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf" download="Muzafar_Alli_Khan_Java_Developer_LTS.pdf">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download PDF</span>
+          </a>
+        </div>
+
+        <div class="social-row hero-anim" style="--d:5" aria-label="Developer profiles">
+          <a class="social-chip" href="https://www.linkedin.com/in/muzafar-alli-khan/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-chip" href="https://github.com/Muzafar-Alli-Khan" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="social-chip" href="https://leetcode.com/u/Muzafar-Alli-Khan/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>LeetCode</span>
+          </a>
+          <a class="social-chip" href="https://assessora.onrender.com/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Live App: ASSESSORA</span>
+          </a>
+        </div>
+
+        <div class="metrics-grid hero-anim" style="--d:6">
+          <div class="metric-card">
+            <span class="metric-value">2 Yrs</span>
+            <span class="metric-label">FinTech Backend &amp; APIs</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">STAR</span>
+            <span class="metric-label">Performer Award · Alice Blue</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">NISM</span>
+            <span class="metric-label">Certified Professional</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">7.74</span>
+            <span class="metric-label">B.Tech CSE CGPA · BPUT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FinTech Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">System Design in Production</span>
+          <h2>Interactive FinTech Flow</h2>
+          <p>Click any layer below to inspect the real tools and workflows I support across live broker, middleware, and payment platforms.</p>
+        </div>
+
+        <div class="arch-card reveal">
+          <div class="arch-diagram-wrap">
+            <div class="arch-nodes" role="tablist" aria-label="Architecture layers">
+              <button class="arch-node is-active" type="button" role="tab" aria-selected="true" data-node="clients">
+                <span class="node-step">01</span>
+                <span class="node-title">Trading &amp; Algo UI</span>
+                <span class="node-sub">Front Office · Webhooks</span>
+              </button>
+              <button class="arch-node" type="button" role="tab" aria-selected="false" data-node="gateway">
+                <span class="node-step">02</span>
+                <span class="node-title">API Gateway</span>
+                <span class="node-sub">JWT · OAuth2 · Rate Limit</span>
+              </button>
+              <button class="arch-node" type="button" role="tab" aria-selected="false" data-node="services">
+                <span class="node-step">03</span>
+                <span class="node-title">Spring Boot Services</span>
+                <span class="node-sub">Orders · Margin · Payments</span>
+              </button>
+              <button class="arch-node" type="button" role="tab" aria-selected="false" data-node="messaging">
+                <span class="node-step">04</span>
+                <span class="node-title">Kafka &amp; Redis</span>
+                <span class="node-sub">Async Events · Cache</span>
+              </button>
+              <button class="arch-node" type="button" role="tab" aria-selected="false" data-node="storage">
+                <span class="node-step">05</span>
+                <span class="node-title">Databases &amp; AWS</span>
+                <span class="node-sub">MySQL · Oracle · RDS</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="arch-detail" id="archDetail" role="tabpanel" aria-live="polite">
+            <div class="arch-detail-main">
+              <span class="arch-badge" id="archBadge">Layer 01 · Entry &amp; Coordination</span>
+              <h3 id="archTitle">Trading, Broker &amp; Standalone Algo Platforms</h3>
+              <p id="archDesc">
+                Supported retail and institutional trading flows across front office, back office, and middleware on the live Alice Blue ANT platform — validating order routing, margin, position data, and payment webhook callbacks.
+              </p>
+            </div>
+            <div class="arch-detail-tags" id="archTags">
+              <span>REST APIs</span>
+              <span>Postman Contracts</span>
+              <span>Webhooks</span>
+              <span>JIRA / Agile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Work Experience</span>
+          <h2>Production Impact</h2>
+          <p>Hands-on FinTech engineering across live trading APIs, algo platforms, and payment gateway workflows.</p>
+        </div>
+
+        <article class="exp-card spotlight-card reveal">
+          <div class="spotlight-layer" aria-hidden="true"></div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-title-row">
+                <h3>Associate Software Developer</h3>
+                <span class="award-pill">★ STAR Performer</span>
+              </div>
+              <p class="exp-company">Alice Blue Financial Services · Bengaluru, India</p>
+            </div>
+            <span class="exp-date">Jul 2025 – Present</span>
+          </div>
+
+          <ul class="exp-lead-list">
+            <li>Monitored, tested, and maintained backend REST APIs on the live <strong>ANT trading platform</strong>, supporting real-time order routing, margin, and position calculations for retail and institutional traders.</li>
+            <li>Collaborated with cross-functional engineering, QA, and business teams to diagnose production issues and ship reliable platform enhancements.</li>
+          </ul>
+
+          <div class="exp-projects-grid">
+            <div class="exp-subcard">
+              <span class="subcard-tag">Project 01</span>
+              <h4>Broker Platform &amp; Middleware APIs</h4>
+              <p>Integrated front-office, back-office, and middleware APIs; tested contracts in Postman; enforced JWT/OAuth2, rate limiting, input validation, VAPT remediation, and SQL/cache tuning on MySQL &amp; Oracle.</p>
+            </div>
+            <div class="exp-subcard">
+              <span class="subcard-tag">Project 02</span>
+              <h4>Standalone Algo Platform</h4>
+              <p>Coordinated project tracking, defect triage, release readiness, and test scenarios in JIRA across Agile/Scrum sprints with developers, QA, and business stakeholders.</p>
+            </div>
+            <div class="exp-subcard">
+              <span class="subcard-tag">Project 03</span>
+              <h4>Payment Integration &amp; Gateway</h4>
+              <p>Supported fund-transfer initiation, callback/webhook handling, status verification (success/pending/failure), API security controls, and JUnit 5/Mockito testing — earning the <strong>STAR Performer</strong> award.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2>Featured Projects</h2>
+            <p>Live deployment and public GitHub repositories demonstrating Java, Spring Boot, and Microservices.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="live">Live</button>
+            <button class="filter-btn" type="button" data-filter="microservices">Microservices</button>
+            <button class="filter-btn" type="button" data-filter="core">Core Java</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card spotlight-card reveal" data-category="live">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="live-badge"><span class="live-dot" aria-hidden="true"></span> Live on Render</span>
+              <span class="project-type">Full Stack</span>
+            </div>
+            <h3>ASSESSORA</h3>
+            <p>High-fidelity NISM &amp; professional certification exam platform with clean dual-shell architecture, interactive assessment flows, and cloud deployment.</p>
+            <div class="tag-row">
+              <span>Python / API</span><span>Vercel &amp; Render</span><span>Docker</span><span>NISM</span>
+            </div>
+            <div class="project-links">
+              <a href="https://assessora.onrender.com/" target="_blank" rel="noopener noreferrer" class="link-arrow">Open Live App ↗</a>
+              <span class="note-muted">Free tier wakes in ~15–20s</span>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="microservices">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="repo-badge">Spring Boot</span>
+              <span class="project-type">Layered App</span>
+            </div>
+            <h3>OLX-Clone Marketplace</h3>
+            <p>Real-time layered marketplace backend built with Spring Boot covering listings, structured service/DAO layers, and clean RESTful workflows.</p>
+            <div class="tag-row">
+              <span>Java</span><span>Spring Boot</span><span>REST API</span><span>Layered Arch</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Muzafar-Alli-Khan/OLX-Clone" target="_blank" rel="noopener noreferrer" class="link-arrow">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="microservices">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="repo-badge">Spring Cloud</span>
+              <span class="project-type">Infrastructure</span>
+            </div>
+            <h3>Spring Boot MS Config Server</h3>
+            <p>Centralized configuration management server for Spring Cloud microservices, enabling environment-specific externalized properties.</p>
+            <div class="tag-row">
+              <span>Spring Cloud</span><span>Config Server</span><span>Microservices</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Muzafar-Alli-Khan/Spring-Boot-MS-ConfigServer" target="_blank" rel="noopener noreferrer" class="link-arrow">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="microservices">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="repo-badge">Spring Boot</span>
+              <span class="project-type">CRUD / REST</span>
+            </div>
+            <h3>Employee Management System</h3>
+            <p>Layered enterprise application using Spring Boot for employee record management, validation, and structured backend data persistence.</p>
+            <div class="tag-row">
+              <span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>MySQL</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Muzafar-Alli-Khan/Employee-Management-System" target="_blank" rel="noopener noreferrer" class="link-arrow">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="microservices">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="repo-badge">Spring Cloud</span>
+              <span class="project-type">Microservices</span>
+            </div>
+            <h3>IPL Management</h3>
+            <p>Microservices-oriented project managing IPL domain entities and service architecture built around the Spring Boot &amp; Eureka ecosystem.</p>
+            <div class="tag-row">
+              <span>Java</span><span>Spring Boot</span><span>Eureka</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Muzafar-Alli-Khan/IPL_Management" target="_blank" rel="noopener noreferrer" class="link-arrow">View on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card spotlight-card reveal" data-category="core">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <div class="project-top">
+              <span class="repo-badge">Core Java</span>
+              <span class="project-type">OOP &amp; Patterns</span>
+            </div>
+            <h3>MINI Bank &amp; Design Patterns</h3>
+            <p>Core Java banking operations alongside practical implementations of Singleton, Factory, Strategy patterns, custom collections, and Streams.</p>
+            <div class="tag-row">
+              <span>Java 17</span><span>OOP</span><span>Design Patterns</span><span>Streams</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Muzafar-Alli-Khan/MINI_Bank_Application" target="_blank" rel="noopener noreferrer" class="link-arrow">MINI Bank ↗</a>
+              <a href="https://github.com/Muzafar-Alli-Khan/Design-Pattern" target="_blank" rel="noopener noreferrer" class="link-arrow">Patterns ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-footnote reveal">
+          Explore all 16 public repositories on
+          <a href="https://github.com/Muzafar-Alli-Khan?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/Muzafar-Alli-Khan ↗</a>
+          &nbsp;·&nbsp; Problem solving on
+          <a href="https://leetcode.com/u/Muzafar-Alli-Khan/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Technical Stack</span>
+          <h2>Core Skills</h2>
+          <p>Focused on production Java backend engineering, distributed messaging, API security, and cloud delivery.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <h3>Core Java</h3>
+            <div class="pill-wrap">
+              <span>Java 8 / 17</span><span>OOP</span><span>Collections</span><span>Multithreading</span><span>Streams API</span><span>Lambdas</span><span>Design Patterns</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Spring &amp; APIs</h3>
+            <div class="pill-wrap">
+              <span>Spring Boot 3</span><span>Spring Cloud</span><span>Spring Data JPA</span><span>Hibernate</span><span>Spring Security</span><span>Spring AI</span><span>REST APIs</span><span>Webhooks</span><span>OpenAPI / Swagger</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Microservices &amp; Messaging</h3>
+            <div class="pill-wrap">
+              <span>API Gateway</span><span>Eureka Discovery</span><span>OpenFeign</span><span>Resilience4j</span><span>Apache Kafka</span><span>RabbitMQ</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Security &amp; Auth</h3>
+            <div class="pill-wrap">
+              <span>JWT</span><span>OAuth 2.0</span><span>Session Management</span><span>Rate Limiting</span><span>VAPT Remediation</span><span>Input Validation</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Databases &amp; Caching</h3>
+            <div class="pill-wrap">
+              <span>MySQL</span><span>Oracle</span><span>MongoDB</span><span>PostgreSQL (basic)</span><span>SQL Tuning</span><span>Redis</span><span>Caching Strategies</span>
+            </div>
+          </div>
+          <div class="skill-card reveal">
+            <h3>Cloud, DevOps &amp; QA</h3>
+            <div class="pill-wrap">
+              <span>AWS (EC2, RDS, Secrets)</span><span>Docker</span><span>Jenkins CI/CD</span><span>SonarQube</span><span>Kubernetes (basics)</span><span>JUnit 5</span><span>Mockito</span><span>Postman</span><span>Maven</span><span>JIRA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Resume Banner -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="edu-resume-grid reveal">
+          <div class="edu-card">
+            <span class="eyebrow">Education</span>
+            <h3>B.Tech in Computer Science &amp; Engineering</h3>
+            <p class="edu-school">Nalanda Institute of Technology (BPUT), Odisha</p>
+            <div class="edu-meta">
+              <span>2020 – 2024</span>
+              <span>·</span>
+              <strong>CGPA: 7.74</strong>
+            </div>
+            <div class="edu-badges">
+              <span>NISM Certified</span>
+              <span>FinTech Domain</span>
+              <span>Immediate Joiner</span>
+            </div>
+          </div>
+
+          <div class="resume-card spotlight-card">
+            <div class="spotlight-layer" aria-hidden="true"></div>
+            <span class="eyebrow">Resume · Updated 28 Dec 2026</span>
+            <h3>Muzafar_Alli_Khan_Java_Developer_LTS.pdf</h3>
+            <p>Tailored single-page PDF covering Alice Blue FinTech work, technical stack, awards, and B.Tech education.</p>
+            <div class="resume-actions">
+              <button class="btn btn-primary" type="button" data-open-resume>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Preview Resume</span>
+              </button>
+              <a class="btn btn-secondary" href="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf" download="Muzafar_Alli_Khan_Java_Developer_LTS.pdf">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="eyebrow">Hiring? Let's Talk</span>
+          <h2>Ready to contribute from Day 1.</h2>
+          <p>Open to <strong>Java Backend / Spring Boot / FinTech</strong> roles in Bengaluru, Hybrid, or Remote. Immediate joiner (0–15 days notice).</p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:muzafar.career@gmail.com?subject=Java%20Backend%20Developer%20Opportunity%20-%20Muzafar%20Alli%20Khan">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
+              <span>Email Me</span>
+            </a>
+            <button class="btn btn-secondary btn-lg" type="button" data-copy="muzafar.career@gmail.com" data-copy-label="Email copied!">
+              Copy Email
+            </button>
+            <button class="btn btn-secondary btn-lg" type="button" data-copy="+91 7749948719" data-copy-label="Phone number copied!">
+              Copy Phone
+            </button>
+          </div>
+
+          <div class="contact-details">
+            <span>muzafar.career@gmail.com</span>
+            <span aria-hidden="true">·</span>
+            <span>+91 7749948719</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/muzafar-alli-khan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/Muzafar-Alli-Khan" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://leetcode.com/u/Muzafar-Alli-Khan/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Muzafar Alli Khan · Bengaluru, India</p>
+      <p class="footer-note">Built for speed, clarity &amp; zero clutter.</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Native Resume Modal -->
+  <dialog class="resume-dialog" id="resumeDialog" aria-labelledby="resumeDialogTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="resumeDialogTitle">Resume — Muzafar Alli Khan</h2>
+        <p class="dialog-sub">Java Backend Developer · Updated 28 December 2026</p>
+      </div>
+      <div class="dialog-actions">
+        <a class="btn btn-primary btn-sm" href="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf" download="Muzafar_Alli_Khan_Java_Developer_LTS.pdf">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download</span>
+        </a>
+        <a class="btn btn-secondary btn-sm" href="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf" target="_blank" rel="noopener noreferrer">Open Tab ↗</a>
+        <button class="icon-btn" type="button" id="closeResume" aria-label="Close resume preview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <iframe
+        id="resumeFrame"
+        title="Muzafar Alli Khan Resume PDF"
+        data-src="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf#view=FitH"
+      ></iframe>
+      <p class="pdf-fallback">
+        Can't preview inline on this device?
+        <a href="./Muzafar_Alli_Khan_Java_Developer_LTS.pdf" target="_blank" rel="noopener noreferrer">Open the PDF directly ↗</a>
+        or click Download above.
+      </p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
