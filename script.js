@@ -11,7 +11,8 @@
 
   // --- Theme toggle (persisted) ---
   const themeToggle = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('mak-theme');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('mak-theme'); } catch {}
   if (savedTheme === 'light' || savedTheme === 'dark') {
     html.setAttribute('data-theme', savedTheme);
   }
@@ -23,8 +24,9 @@
   themeToggle?.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     html.setAttribute('data-theme', next);
-    localStorage.setItem('mak-theme', next);
+    try { localStorage.setItem('mak-theme', next); } catch {}
     syncThemeLabel();
+    drawFrame();
   });
 
   // --- Motion Pause/Play control (WCAG 2.2.2) ---
@@ -70,20 +72,18 @@
     updateProgress();
   }
 
-  // --- Scroll Reveal fallback for browsers without view() timeline ---
-  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !reducedMotion) {
-    html.classList.add('js-reveal-fallback');
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-    );
+  // --- Scroll reveal with stagger ---
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    html.classList.add('js-motion');
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((entry, i) => {
+        const el = entry.target;
+        el.style.transitionDelay = `${i * 90}ms`;
+        el.classList.add('is-visible');
+        setTimeout(() => { el.style.transitionDelay = ''; }, 900 + i * 90);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   }
 
@@ -153,41 +153,43 @@
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const spacing = 46;
-    dots = [];
-    for (let x = spacing / 2; x < width; x += spacing) {
-      for (let y = spacing / 2; y < height; y += spacing) {
-        dots.push({ x, y, phase: (x * 0.014 + y * 0.018) });
-      }
-    }
-    drawFrame(0);
+    const count = Math.min(90, Math.floor((width * height) / 13000));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
+    }));
+    drawFrame();
   };
 
-  const drawFrame = (time) => {
+  const drawFrame = () => {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     const isLight = html.getAttribute('data-theme') === 'light';
-    const baseRgb = isLight ? '15, 23, 42' : '148, 163, 184';
-    const accentRgb = isLight ? '5, 150, 105' : '16, 185, 129';
-
-    for (let i = 0; i < dots.length; i++) {
-      const d = dots[i];
-      const wave = 0.5 + 0.5 * Math.sin(time * 0.0012 + d.phase);
-      const dx = d.x - pointer.x;
-      const dy = d.y - pointer.y;
-      const dist = Math.hypot(dx, dy);
-      const boost = dist < 140 ? 1 - dist / 140 : 0;
-
-      const r = 1.2 + boost * 1.9 + wave * 0.35;
-      if (boost > 0.1) {
-        ctx.fillStyle = `rgba(${accentRgb}, ${0.22 + boost * 0.55})`;
-      } else {
-        ctx.fillStyle = `rgba(${baseRgb}, ${0.07 + wave * 0.08})`;
-      }
+    const base = isLight ? '15, 23, 42' : '148, 163, 184';
+    const accent = isLight ? '5, 150, 105' : '16, 185, 129';
+    const link = (a, b, max, rgb, strength) => {
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d >= max) return;
+      ctx.strokeStyle = `rgba(${rgb}, ${(1 - d / max) * strength})`;
       ctx.beginPath();
-      ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    };
+    dots.forEach((p, i) => {
+      if (!motionPaused) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+      }
+      for (let j = i + 1; j < dots.length; j++) link(p, dots[j], 120, base, 0.18);
+      link(p, pointer, 170, accent, 0.7);
+      ctx.fillStyle = `rgba(${accent}, 0.55)`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
       ctx.fill();
-    }
+    });
   };
 
   const startCanvasLoop = () => {
@@ -306,6 +308,51 @@
       card.style.setProperty('--spot-y', `${y}%`);
     }, { passive: true });
   });
+
+  // --- 3D tilt on cards (mouse only) ---
+  if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.project-card, .code-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        if (motionPaused) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  // --- Architecture auto tour (stops once the visitor takes over) ---
+  const archCard = document.querySelector('.arch-card');
+  if (archCard && !reducedMotion) {
+    let tour = null;
+    let taken = false;
+    archCard.addEventListener('pointerdown', () => { taken = true; });
+    archCard.addEventListener('keydown', () => { taken = true; });
+    new IntersectionObserver(([entry]) => {
+      clearInterval(tour);
+      if (!entry.isIntersecting) return;
+      tour = setInterval(() => {
+        if (taken || motionPaused || archCard.matches(':hover')) return;
+        const nodes = [...archNodes];
+        const current = nodes.findIndex((n) => n.classList.contains('is-active'));
+        nodes[(current + 1) % nodes.length].click();
+      }, 3500);
+    }, { threshold: 0.4 }).observe(archCard);
+  }
+
+  // --- Current section in nav + back to top ---
+  const navAnchors = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navAnchors.forEach((a) => a.classList.toggle('is-current', a.hash === `#${e.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach((sec) => spy.observe(sec));
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => toTop?.classList.toggle('is-show', window.scrollY > 600), { passive: true });
 
   // --- Native Resume Preview Modal ---
   const dialog = document.getElementById('resumeDialog');

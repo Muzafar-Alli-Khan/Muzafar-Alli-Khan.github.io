@@ -5,7 +5,9 @@ Simple, clean, animated portfolio built for LinkedIn, HR, and recruiters.
 ## Included
 - `index.html`, `styles.css`, `script.js` (zero build step, instant load)
 - `Muzafar_Alli_Khan_Java_Developer_LTS.pdf` (inline preview modal + one-click download)
-- Interactive FinTech Architecture flow visualizer
+- Particle-network hero, animated code card, tech marquee, scroll reveals and card tilt
+- Interactive FinTech Architecture flow visualizer (with auto tour)
+- GSAP scroll effects from cdnjs (`effects.js`)
 - Light/Dark theme toggle + Motion Pause/Play toggle + `prefers-reduced-motion` support
 - Project filters (All / Live / Microservices / Core Java)
 - One-click Copy Email & Phone with toast feedback
