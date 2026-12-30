@@ -146,13 +146,18 @@
         </div>
         <div class="code-wrap hero-anim" style="--d:4" aria-hidden="true">
           <div class="code-card tilt">
-            <div class="code-bar"><b></b><b></b><b></b><em>Developer.java</em></div>
+            <div class="code-bar"><b></b><b></b><b></b><em>Developer.java</em><span class="code-lang">Java 17</span></div>
             <pre class="code-body"><span class="code-line" style="--l:0"><i class="k">@RestController</i></span><span class="code-line" style="--l:1"><i class="k">public class</i> <i class="t">Developer</i> {</span><span class="code-line" style="--l:2"> </span><span class="code-line" style="--l:3">  <i class="t">String</i> name = <i class="s">"Muzafar Alli Khan"</i>;</span><span class="code-line" style="--l:4">  <i class="t">String</i> city = <i class="s">"Bengaluru"</i>;</span><span class="code-line" style="--l:5">  <i class="t">String</i>[] stack = {<i class="s">"Java 17"</i>, <i class="s">"Spring Boot"</i>,</span><span class="code-line" style="--l:6">                    <i class="s">"Kafka"</i>, <i class="s">"Redis"</i>, <i class="s">"AWS"</i>};</span><span class="code-line" style="--l:7"> </span><span class="code-line" style="--l:8">  <i class="k">@GetMapping</i>(<i class="s">"/hire"</i>)</span><span class="code-line" style="--l:9">  <i class="t">String</i> status() {</span><span class="code-line" style="--l:10">    <i class="k">return</i> <i class="s">"Immediate Joiner"</i>;</span><span class="code-line" style="--l:11">  }</span><span class="code-line" style="--l:12">}</span></pre>
-            <div class="code-foot"><span class="status-dot"></span> GET /hire → 200 OK</div>
+            <div class="code-foot">
+              <span class="code-status"><span class="status-dot"></span> GET /hire → 200 OK</span>
+              <span class="code-meta">FinTech APIs</span>
+            </div>
           </div>
-          <span class="float-chip c1">Spring Boot 3</span>
-          <span class="float-chip c2">Apache Kafka</span>
-          <span class="float-chip c3">Redis</span>
+          <div class="code-chips">
+            <span class="float-chip">Spring Boot 3</span>
+            <span class="float-chip">Apache Kafka</span>
+            <span class="float-chip">Redis</span>
+          </div>
         </div>
         </div>
 

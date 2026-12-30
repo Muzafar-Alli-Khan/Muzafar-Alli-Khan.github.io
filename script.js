@@ -344,15 +344,22 @@
 
   // --- Current section in nav + back to top ---
   const navAnchors = document.querySelectorAll('.nav-links a');
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      navAnchors.forEach((a) => a.classList.toggle('is-current', a.hash === `#${e.target.id}`));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach((sec) => spy.observe(sec));
+  const spySections = [...document.querySelectorAll('main section[id]')];
+  const updateNavSpy = () => {
+    const pos = window.scrollY + 180;
+    let activeId = '';
+    for (const sec of spySections) {
+      if (sec.offsetTop <= pos) activeId = sec.id;
+    }
+    if (activeId === 'top' || window.scrollY < 160) activeId = '';
+    navAnchors.forEach((a) => a.classList.toggle('is-current', activeId && a.hash === `#${activeId}`));
+  };
   const toTop = document.getElementById('toTop');
-  window.addEventListener('scroll', () => toTop?.classList.toggle('is-show', window.scrollY > 600), { passive: true });
+  window.addEventListener('scroll', () => {
+    updateNavSpy();
+    toTop?.classList.toggle('is-show', window.scrollY > 520);
+  }, { passive: true });
+  updateNavSpy();
 
   // --- Native Resume Preview Modal ---
   const dialog = document.getElementById('resumeDialog');
